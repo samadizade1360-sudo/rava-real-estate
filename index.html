@@ -1,315 +1,265 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b68"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b68">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>املاک روا | نسخه ابری و آفلاین</title>
 <style>
 :root{--navy:#173b68;--gold:#d7b56d;--bg:#f4f6fa;--ink:#1d2939;--muted:#667085}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(120deg,#102b4c,#214d7d);color:white;padding:22px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:linear-gradient(120deg,#102b4c,#214d7d);color:white;padding:20px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand h1{margin:0;font-size:26px}.brand small{color:#f0d99f}.loc{font-size:13px;color:#e8edf5}
-main{max-width:1180px;margin:22px auto;padding:0 16px}.toolbar,.panel,.stat-click{cursor:pointer;transition:transform .15s,box-shadow .15s}.stat-click:hover,.stat-click:focus{transform:translateY(-2px);box-shadow:0 5px 16px #173b6822;outline:2px solid #d7b56d;outline-offset:2px}.stat{background:white;border:1px solid #e6eaf0;border-radius:14px;box-shadow:0 3px 14px #13294b0a}
-.toolbar{padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.deal-choice{width:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0 10px;border-bottom:1px solid #edf0f4;margin-bottom:4px}.deal-choice strong{font-size:14px;color:var(--navy);margin-left:6px}.deal-choice button{min-width:105px}.deal-choice button.active{background:var(--gold);color:#182b43;box-shadow:inset 0 0 0 2px #c39b4e}.deal-hint{font-size:12px;color:var(--muted)}
+main{max-width:1180px;margin:22px auto;padding:0 16px}
 input,select,textarea{font:inherit;border:1px solid #d0d5dd;border-radius:9px;padding:11px;background:white;min-width:0;width:100%}
-.toolbar input{flex:1;min-width:220px}.toolbar select{width:auto;min-width:145px}
 button{font:inherit;border:0;border-radius:9px;padding:11px 16px;cursor:pointer;background:var(--navy);color:white}
-button.gold{background:var(--gold);color:#182b43}button.light{background:#edf2f8;color:var(--navy)}button.danger{background:#b42318}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.category-card{display:flex;align-items:center;gap:12px;min-height:94px;font-weight:bold;color:var(--navy)}
-.category-card b{margin:0 0 0 auto!important;font-size:25px}
-.category-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#edf2f8;font-size:24px;flex:none}
-.category-card.active{border:2px solid var(--gold);background:#fffaf0}.stat-click{cursor:pointer;transition:transform .15s,box-shadow .15s}.stat-click:hover,.stat-click:focus{transform:translateY(-2px);box-shadow:0 5px 16px #173b6822;outline:2px solid #d7b56d;outline-offset:2px}.stat{padding:16px}.stat b{display:block;font-size:24px;color:var(--navy);margin-top:7px}
+button:disabled{opacity:.6;cursor:wait}button.gold{background:var(--gold);color:#182b43}button.light{background:#edf2f8;color:var(--navy)}button.danger{background:#b42318}
+.panel,.stat{background:white;border:1px solid #e6eaf0;border-radius:14px;box-shadow:0 3px 14px #13294b0a}
 .panel{padding:18px;margin-bottom:16px}.panel h2{margin:0 0 15px;font-size:18px}
-.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.amount-words{display:block;min-height:18px;margin-top:5px;font-size:11px;line-height:1.7;color:#28704b}
-.field.wide{grid-column:span 3}.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.property{border:1px solid #e6eaf0;border-radius:12px;padding:15px;background:#fff}.property h3{margin:0 0 8px;color:var(--navy)}
-.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}.price{font-weight:bold;color:#253f5e}.property p{margin:7px 0;font-size:13px;line-height:1.8}
-.phone-link{color:#1769aa;font-weight:bold;text-decoration:underline;direction:ltr;unicode-bidi:embed;display:inline-block;padding:2px 4px;border-radius:5px}.phone-link:focus{outline:2px solid var(--gold);outline-offset:2px}
+.login{max-width:390px;margin:8vh auto;background:white;padding:24px;border-radius:16px;box-shadow:0 8px 35px #152b4b18}.login h2{color:var(--navy)}
+.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field.wide{grid-column:span 3}
+.toolbar{padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;background:white;border:1px solid #e6eaf0;border-radius:14px}
+.toolbar .field{flex:1;min-width:130px}.toolbar input{min-width:100px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:16px;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:86px;font-weight:bold;color:var(--navy)}
+.stat b{font-size:24px;margin-right:auto}.stat.active{border:2px solid var(--gold);background:#fffaf0}
+.category-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#edf2f8;font-size:23px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.property{border:1px solid #e6eaf0;border-radius:12px;padding:15px;background:#fff;min-width:0}
+.property h3{margin:0 0 8px;color:var(--navy)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0}
+.price{font-weight:bold;color:#253f5e}.property p{margin:7px 0;font-size:13px;line-height:1.8}
 .pill{display:inline-block;background:#edf2f8;color:#284d76;padding:4px 8px;border-radius:20px;font-size:11px}
-.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}.login{max-width:390px;margin:8vh auto;background:white;padding:24px;border-radius:16px;box-shadow:0 8px 35px #152b4b18}.login h2{color:var(--navy)}
+.amount-words{display:block;min-height:18px;margin-top:5px;font-size:11px;line-height:1.7;color:#28704b}
+.actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hidden{display:none!important}.muted{color:var(--muted);font-size:12px}
 .sync-badge{display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;border:1px solid #ffffff38;padding:6px 10px;border-radius:999px;font-size:12px}
-footer{text-align:center;color:#8a94a6;font-size:11px;padding:25px}
-@media(max-width:700px){.formgrid{grid-template-columns:1fr 1fr}.field.wide{grid-column:span 2}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.toolbar select{flex:1}header{padding:18px}.brand h1{font-size:22px}}
-
-.main-nav{display:flex;gap:12px;margin:0 0 18px;padding:12px;background:#fff;border:1px solid #e6eaf0;border-radius:14px;box-shadow:0 3px 14px #13294b0a}
-.nav-choice{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;font-size:16px;font-weight:bold;background:#edf2f8;color:var(--navy);border:1px solid #dce5ef;border-radius:11px}
-.nav-choice span{font-size:23px}
-.nav-choice.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.workspace-welcome{background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:30px 20px;text-align:center;box-shadow:0 5px 22px #13294b0a}
-.workspace-welcome h2{margin:0 0 10px;color:var(--navy)}.workspace-welcome p{color:var(--muted);margin:0 0 20px}
+.main-nav{display:flex;gap:12px;margin:0 0 18px;padding:12px;background:#fff;border:1px solid #e6eaf0;border-radius:14px}
+.nav-choice{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;font-weight:bold;background:#edf2f8;color:var(--navy);border:1px solid #dce5ef}
+.nav-choice.active{background:var(--navy);color:#fff}
+.workspace-welcome{background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:30px 20px;text-align:center}
+.workspace-welcome h2{margin:0 0 10px;color:var(--navy)}.workspace-welcome p{color:var(--muted)}
 .welcome-actions{display:flex;gap:12px;max-width:560px;margin:auto}
-@media(max-width:520px){.main-nav,.welcome-actions{gap:8px}.nav-choice{font-size:14px;padding:10px 6px;min-height:50px}}
-</style></head>
+.phone-link{color:#1769aa;font-weight:bold;text-decoration:underline;direction:ltr;unicode-bidi:embed}
+footer{text-align:center;color:#8a94a6;font-size:11px;padding:25px}
+@media(max-width:700px){.formgrid{grid-template-columns:1fr 1fr}.field.wide{grid-column:span 2}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}header{padding:18px}.brand h1{font-size:22px}}
+@media(max-width:520px){.main-nav,.welcome-actions{gap:8px}.nav-choice{font-size:14px;padding:10px 6px}}
+</style>
+</head>
 <body>
 <header>
-  <div class="brand"><h1>املاک روا</h1><small>RAVA REAL ESTATE</small></div>
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-    <div class="loc">سامانه مدیریت فایل‌های ملکی · قزوین، خیابان توحید</div>
-    <span id="syncStatus" class="sync-badge">☁️ در حال اتصال...</span>
-  </div>
+ <div class="brand"><h1>املاک روا</h1><small>RAVA REAL ESTATE</small></div>
+ <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+  <div class="loc">سامانه مدیریت فایل‌های ملکی · قزوین، خیابان توحید</div>
+  <span id="syncStatus" class="sync-badge">☁️ در حال اتصال...</span>
+ </div>
 </header>
 <main>
 <section id="login" class="login">
-<h2>ورود به سامانه</h2><p class="muted">برای مشاهده نسخه آزمایشی، نقش کاربری را انتخاب کنید.</p>
-<div class="field"><label>نام کاربری</label><input id="username" value="modir" autocomplete="username"></div>
-<div class="field" style="margin-top:12px"><label>رمز عبور</label><input id="password" type="password" value="۱۳۵۵" placeholder="رمز عبور"></div>
-<div class="field" style="margin-top:12px"><label>نقش آزمایشی</label><select id="role"><option value="manager">مدیر</option><option value="agent">مشاور</option></select></div>
-<div class="actions"><button onclick="login()">ورود</button></div>
-<p class="muted">رمز ورود نسخه آزمایشی: ۱۳۵۵</p>
+ <h2>ورود به سامانه</h2><p class="muted">نام کاربری و رمز عبور را وارد کنید.</p>
+ <div class="field"><label for="username">نام کاربری</label><input id="username" value="modir" autocomplete="username"></div>
+ <div class="field" style="margin-top:12px"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></div>
+ <div class="field" style="margin-top:12px"><label for="role">نقش کاربری</label><select id="role"><option value="manager">مدیر</option><option value="agent">مشاور</option></select></div>
+ <div class="actions"><button type="button" onclick="login()">ورود</button></div>
 </section>
 <section id="app" class="hidden">
-<nav id="mainNav" class="main-nav hidden" aria-label="بخش‌های اصلی">
-<button id="navRegister" class="nav-choice" type="button" onclick="showWorkspace('register')"><span>＋</span> ثبت فایل</button>
-<button id="navSearch" class="nav-choice" type="button" onclick="showWorkspace('search')"><span>⌕</span> جستجو</button>
-</nav>
-<div id="workspaceWelcome" class="workspace-welcome hidden">
-<h2>به سامانه املاک روا خوش آمدید</h2>
-<p>برای شروع، یکی از بخش‌های زیر را انتخاب کنید.</p>
-<div class="welcome-actions">
-<button type="button" class="nav-choice" onclick="showWorkspace('register')"><span>＋</span> ثبت فایل</button>
-<button type="button" class="nav-choice" onclick="showWorkspace('search')"><span>⌕</span> جستجو</button>
-</div>
-</div>
-<section id="searchSection" class="hidden"><span id="total" class="hidden">۰</span><div class="stats" role="group" aria-label="انتخاب دسته فایل">
-<div id="statSale" class="stat stat-click category-card" role="button" tabindex="0" aria-label="نمایش فایل‌های فروش" onclick="chooseDeal('فروش')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseDeal('فروش')}"><span class="category-icon" aria-hidden="true">🏷️</span><span>فروش</span><b id="sales">۰</b></div>
-<div id="statRent" class="stat stat-click category-card" role="button" tabindex="0" aria-label="نمایش فایل‌های رهن و اجاره" onclick="chooseDeal('رهن و اجاره')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseDeal('رهن و اجاره')}"><span class="category-icon" aria-hidden="true">🔑</span><span>رهن و اجاره</span><b id="rentals">۰</b></div>
-<div id="statFull" class="stat stat-click category-card" role="button" tabindex="0" aria-label="نمایش فایل‌های رهن کامل" onclick="chooseDeal('رهن کامل')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseDeal('رهن کامل')}"><span class="category-icon" aria-hidden="true">🏠</span><span>رهن کامل</span><b id="fullDeposits">۰</b></div>
-</div>
-<div class="toolbar">
-<input id="search" placeholder="جست‌وجو: کد، محله، آدرس، مالک، تلفن، مشاور..." oninput="render()">
-<div class="field" style="min-width:120px;flex:0.6"><label for="minSize">حداقل متراژ (متر)</label><input id="minSize" type="number" min="0" placeholder="مثلاً ۱۰۰" oninput="render()"></div>
-<div class="field" style="min-width:120px;flex:0.6"><label for="maxSize">حداکثر متراژ (متر)</label><input id="maxSize" type="number" min="0" placeholder="مثلاً ۱۲۰" oninput="render()"></div>
-<div id="minPriceFilter" class="field" style="min-width:140px;flex:0.7"><label for="minPrice">حداقل قیمت کل (تومان)</label><input id="minPrice" type="number" min="0" placeholder="حداقل قیمت" oninput="render()"></div>
-<div id="maxPriceFilter" class="field" style="min-width:140px;flex:0.7"><label for="maxPrice">حداکثر قیمت کل (تومان)</label><input id="maxPrice" type="number" min="0" placeholder="حداکثر قیمت" oninput="render()"></div>
-<div id="minDepositFilter" class="field" style="min-width:140px;flex:0.7"><label for="minDeposit">حداقل مبلغ رهن</label><input id="minDeposit" type="number" min="0" placeholder="حداقل رهن" oninput="render()"></div>
-<div id="maxDepositFilter" class="field" style="min-width:140px;flex:0.7"><label for="maxDeposit">حداکثر مبلغ رهن</label><input id="maxDeposit" type="number" min="0" placeholder="حداکثر رهن" oninput="render()"></div>
-<div id="minRentFilter" class="field" style="min-width:140px;flex:0.7"><label for="minRent">حداقل اجاره ماهانه</label><input id="minRent" type="number" min="0" placeholder="حداقل اجاره" oninput="render()"></div>
-<div id="maxRentFilter" class="field" style="min-width:140px;flex:0.7"><label for="maxRent">حداکثر اجاره ماهانه</label><input id="maxRent" type="number" min="0" placeholder="حداکثر اجاره" oninput="render()"></div>
-<select id="filterDeal" class="hidden" onchange="render()"><option value="">همه معاملات</option><option>فروش</option><option>رهن و اجاره</option><option>رهن کامل</option></select>
-<select id="filterType" onchange="render()"><option value="">همه املاک</option><option>آپارتمان</option><option>خانه</option><option>زمین</option><option>مغازه</option><option>ویلا</option><option>دفتر کار</option></select>
-
-<button class="light" onclick="exportCSV()">خروجی اکسل (CSV)</button>
-<button class="light" onclick="backup()">پشتیبان‌گیری</button>
-<button class="light" onclick="document.getElementById('restoreFile').click()">بازیابی</button><input id="restoreFile" type="file" accept=".json" class="hidden" onchange="restore(event)">
-</div>
-
-<section class="panel"><h2>فایل‌های ثبت‌شده</h2><div id="results" class="cards"></div><p id="empty" class="muted">هنوز فایلی ثبت نشده است. برای شروع روی «ثبت فایل» بزنید.</p></section>
-</section><section id="formPanel" class="panel hidden">
-<h2 id="formTitle">ثبت فایل جدید</h2>
-<form id="propertyForm" onsubmit="save(event)">
-<input type="hidden" id="editId">
-<div class="formgrid">
-<div class="field"><label>نوع معامله</label><select id="deal" required onchange="updateFormAmountFields()"><option>فروش</option><option>رهن و اجاره</option><option>رهن کامل</option></select></div>
-<div class="field"><label>نوع ملک</label><select id="type"><option>آپارتمان</option><option>خانه</option><option>زمین</option><option>مغازه</option><option>ویلا</option><option>دفتر کار</option></select></div>
-<div class="field"><label>محله</label><input id="area" required placeholder="مثلاً توحید"></div>
-<div class="field"><label>متراژ (متر)</label><input id="size" type="number" min="0" oninput="sizeChanged()"></div>
-<div class="field"><label>تعداد خواب</label><input id="rooms" type="number" min="0"></div>
-<div class="field"><label>طبقه</label><input id="floor"></div>
-<div class="field"><label>تعداد واحد در ساختمان</label><input id="units" type="number" min="1" placeholder="مثلاً ۸"></div>
-<div class="field"><label>آسانسور</label><select id="elevator"><option value="">مشخص نشده</option><option value="دارد">دارد</option><option value="ندارد">ندارد</option></select></div>
-<div class="field"><label>پارکینگ</label><select id="parking"><option value="">مشخص نشده</option><option value="دارد">دارد</option><option value="ندارد">ندارد</option></select></div>
-<div class="field"><label>بالکن</label><select id="balcony"><option value="">مشخص نشده</option><option value="دارد">دارد</option><option value="ندارد">ندارد</option></select></div>
-<div id="priceFormField" class="field"><label>قیمت کل (تومان)</label><input id="price" inputmode="numeric" oninput="totalPriceChanged()"><small id="priceWords" class="amount-words"></small></div>
-<div id="unitPriceFormField" class="field"><label>قیمت هر متر مربع (تومان)</label><input id="pricePerMeter" inputmode="numeric" oninput="unitPriceChanged()"><small id="pricePerMeterWords" class="amount-words"></small></div>
-<div id="depositFormField" class="field"><label>مبلغ رهن (تومان)</label><input id="deposit" inputmode="numeric" oninput="updateAmountWords('deposit')"><small id="depositWords" class="amount-words"></small></div>
-<div id="rentFormField" class="field"><label>اجاره ماهانه (تومان)</label><input id="rent" inputmode="numeric" oninput="updateAmountWords('rent')"><small id="rentWords" class="amount-words"></small></div>
-<div class="field"><label>نام مالک</label><input id="owner"></div>
-<div class="field"><label>شماره تماس مالک</label><input id="phone" inputmode="tel"></div>
-<div class="field"><label>نام مشاور ثبت‌کننده</label><input id="agent" required></div>
-<div class="field wide"><label>آدرس دقیق / نشانی</label><input id="address"></div>
-<div class="field wide"><label>امکانات و توضیحات</label><textarea id="notes" rows="3"></textarea></div>
-<div class="field wide"><label>لینک عکس‌ها (در نسخه آزمایشی)</label><input id="photos" placeholder="لینک عکس، در صورت وجود"></div>
-</div><div class="actions"><button type="submit">ذخیره فایل</button><button type="button" class="light" onclick="closeForm()">انصراف</button></div>
-</form></section></section></main>
-<footer>املاک روا · متصل به فضای ابری Firebase Firestore · نسخه کش محلی فعال</footer>
+ <nav id="mainNav" class="main-nav hidden">
+  <button id="navRegister" class="nav-choice" type="button" onclick="showWorkspace('register')">＋ ثبت فایل</button>
+  <button id="navSearch" class="nav-choice" type="button" onclick="showWorkspace('search')">⌕ جستجو</button>
+ </nav>
+ <div id="workspaceWelcome" class="workspace-welcome hidden">
+  <h2>به سامانه املاک روا خوش آمدید</h2><p>برای شروع، یکی از بخش‌های زیر را انتخاب کنید.</p>
+  <div class="welcome-actions"><button class="nav-choice" onclick="showWorkspace('register')">＋ ثبت فایل</button><button class="nav-choice" onclick="showWorkspace('search')">⌕ جستجو</button></div>
+ </div>
+ <section id="searchSection" class="hidden">
+  <div class="stats">
+   <div id="statSale" class="stat" role="button" tabindex="0" onclick="chooseDeal('فروش')"><span class="category-icon">🏷️</span><span>فروش</span><b id="sales">۰</b></div>
+   <div id="statRent" class="stat" role="button" tabindex="0" onclick="chooseDeal('رهن و اجاره')"><span class="category-icon">🔑</span><span>رهن و اجاره</span><b id="rentals">۰</b></div>
+   <div id="statFull" class="stat" role="button" tabindex="0" onclick="chooseDeal('رهن کامل')"><span class="category-icon">🏠</span><span>رهن کامل</span><b id="fullDeposits">۰</b></div>
+  </div>
+  <div class="toolbar">
+   <div class="field" style="flex:2;min-width:220px"><label for="search">جست‌وجوی کد، محله، آدرس، مالک، تلفن یا مشاور</label><input id="search" oninput="render()" placeholder="عبارت جست‌وجو..."></div>
+   <div class="field"><label for="filterRooms">تعداد خواب دقیق</label><select id="filterRooms" onchange="render()"><option value="">همه تعداد خواب‌ها</option><option value="0">بدون خواب / ثبت نشده</option><option value="1">۱ خواب</option><option value="2">۲ خواب</option><option value="3">۳ خواب</option><option value="4">۴ خواب</option><option value="5">۵ خواب</option><option value="6">۶ خواب</option></select></div>
+   <div class="field"><label for="minSize">حداقل متراژ</label><input id="minSize" type="number" min="0" oninput="render()"></div>
+   <div class="field"><label for="maxSize">حداکثر متراژ</label><input id="maxSize" type="number" min="0" oninput="render()"></div>
+   <div class="field" id="minPriceFilter"><label for="minPrice">حداقل قیمت کل</label><input id="minPrice" type="number" min="0" oninput="render()"></div>
+   <div class="field" id="maxPriceFilter"><label for="maxPrice">حداکثر قیمت کل</label><input id="maxPrice" type="number" min="0" oninput="render()"></div>
+   <div class="field" id="minDepositFilter"><label for="minDeposit">حداقل رهن</label><input id="minDeposit" type="number" min="0" oninput="render()"></div>
+   <div class="field" id="maxDepositFilter"><label for="maxDeposit">حداکثر رهن</label><input id="maxDeposit" type="number" min="0" oninput="render()"></div>
+   <div class="field" id="minRentFilter"><label for="minRent">حداقل اجاره ماهانه</label><input id="minRent" type="number" min="0" oninput="render()"></div>
+   <div class="field" id="maxRentFilter"><label for="maxRent">حداکثر اجاره ماهانه</label><input id="maxRent" type="number" min="0" oninput="render()"></div>
+   <select id="filterDeal" class="hidden" onchange="updateSearchAmountFields();render()"><option value="">همه معاملات</option><option>فروش</option><option>رهن و اجاره</option><option>رهن کامل</option></select>
+   <div class="field"><label for="filterType">نوع ملک</label><select id="filterType" onchange="render()"><option value="">همه املاک</option><option>آپارتمان</option><option>خانه</option><option>زمین</option><option>مغازه</option><option>ویلا</option><option>دفتر کار</option></select></div>
+   <button class="light" onclick="exportCSV()">خروجی CSV</button><button class="light" onclick="backup()">پشتیبان‌گیری</button>
+   <button class="light" onclick="$('restoreFile').click()">بازیابی</button><input id="restoreFile" type="file" accept=".json" class="hidden" onchange="restore(event)">
+  </div>
+  <section class="panel"><h2>فایل‌های ثبت‌شده</h2><div id="results" class="cards"></div><p id="empty" class="muted">هنوز فایلی ثبت نشده است.</p></section>
+ </section>
+ <section id="formPanel" class="panel hidden">
+  <h2 id="formTitle">ثبت فایل جدید</h2>
+  <form id="propertyForm" onsubmit="save(event)">
+   <input type="hidden" id="editId">
+   <div class="formgrid">
+    <div class="field"><label for="deal">نوع معامله</label><select id="deal" required onchange="updateFormAmountFields()"><option>فروش</option><option>رهن و اجاره</option><option>رهن کامل</option></select></div>
+    <div class="field"><label for="type">نوع ملک</label><select id="type"><option>آپارتمان</option><option>خانه</option><option>زمین</option><option>مغازه</option><option>ویلا</option><option>دفتر کار</option></select></div>
+    <div class="field"><label for="area">محله</label><input id="area" required placeholder="مثلاً توحید"></div>
+    <div class="field"><label for="size">متراژ (متر)</label><input id="size" type="number" min="0" oninput="sizeChanged()"></div>
+    <div class="field"><label for="rooms">تعداد خواب</label><input id="rooms" type="number" min="0" step="1"></div>
+    <div class="field"><label for="floor">طبقه</label><input id="floor"></div>
+    <div class="field"><label for="units">تعداد واحد در ساختمان</label><input id="units" type="number" min="1"></div>
+    <div class="field"><label for="elevator">آسانسور</label><select id="elevator"><option value="">مشخص نشده</option><option>دارد</option><option>ندارد</option></select></div>
+    <div class="field"><label for="parking">پارکینگ</label><select id="parking"><option value="">مشخص نشده</option><option>دارد</option><option>ندارد</option></select></div>
+    <div class="field"><label for="balcony">بالکن</label><select id="balcony"><option value="">مشخص نشده</option><option>دارد</option><option>ندارد</option></select></div>
+    <div id="priceFormField" class="field"><label for="price">قیمت کل (تومان)</label><input id="price" inputmode="numeric" oninput="totalPriceChanged()"><small id="priceWords" class="amount-words"></small></div>
+    <div id="unitPriceFormField" class="field"><label for="pricePerMeter">قیمت هر متر مربع</label><input id="pricePerMeter" inputmode="numeric" oninput="unitPriceChanged()"><small id="pricePerMeterWords" class="amount-words"></small></div>
+    <div id="depositFormField" class="field"><label for="deposit">مبلغ رهن</label><input id="deposit" inputmode="numeric" oninput="updateAmountWords('deposit')"><small id="depositWords" class="amount-words"></small></div>
+    <div id="rentFormField" class="field"><label for="rent">اجاره ماهانه</label><input id="rent" inputmode="numeric" oninput="updateAmountWords('rent')"><small id="rentWords" class="amount-words"></small></div>
+    <div class="field"><label for="owner">نام مالک</label><input id="owner"></div>
+    <div class="field"><label for="phone">شماره تماس مالک</label><input id="phone" inputmode="tel"></div>
+    <div class="field"><label for="agent">نام مشاور ثبت‌کننده</label><input id="agent" required></div>
+    <div class="field wide"><label for="address">آدرس دقیق / نشانی</label><input id="address"></div>
+    <div class="field wide"><label for="notes">امکانات و توضیحات</label><textarea id="notes" rows="3"></textarea></div>
+    <div class="field wide"><label for="photos">لینک عکس‌ها</label><input id="photos" placeholder="لینک عکس، در صورت وجود"></div>
+   </div>
+   <div class="actions"><button id="saveButton" type="submit">ذخیره فایل</button><button type="button" class="light" onclick="closeForm()">انصراف</button></div>
+  </form>
+ </section>
+</section>
+</main>
+<footer>املاک روا · اتصال به Firebase Firestore · ذخیره محلی و همگام‌سازی ابری</footer>
 <script>
-const $=id=>document.getElementById(id);let currentRole='manager',items=JSON.parse(localStorage.getItem('rava_properties')||'[]');
+'use strict';
+const $=id=>document.getElementById(id);
 const fields=['deal','type','area','size','rooms','floor','units','elevator','parking','balcony','price','pricePerMeter','deposit','rent','owner','phone','agent','address','notes','photos'];
-function setSyncStatus(text){if($('syncStatus'))$('syncStatus').textContent=text}
-function login(){if(!$('username').value.trim()||!$('password').value){alert('نام کاربری و رمز را وارد کنید.');return}currentRole=$('role').value;$('login').classList.add('hidden');$('app').classList.remove('hidden');$('mainNav').classList.remove('hidden');$('workspaceWelcome').classList.remove('hidden');updateSearchAmountFields();render()}
+let currentRole='manager';
+let items=[];
+try{const saved=JSON.parse(localStorage.getItem('rava_properties')||'[]');items=Array.isArray(saved)?saved:[]}catch(e){items=[]}
+let pendingLocal=new Map();
+function setSyncStatus(t){if($('syncStatus'))$('syncStatus').textContent=t}
+function digits(n){return String(n??'').replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function fa(n){return String(n??'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function normalizeNumber(v){return String(v??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ ,٬]/g,'')}
+function numericValue(id){const n=Number(normalizeNumber($(id).value));return Number.isFinite(n)&&n>0?n:0}
+function parseNum(v){const n=Number(normalizeNumber(v));return Number.isFinite(n)?n:0}
+function nowISO(){return new Date().toISOString()}
+function persianDate(value){
+ if(!value)return '—';
+ const d=value instanceof Date?value:new Date(value);
+ if(Number.isNaN(d.getTime()))return '—';
+ try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return d.toLocaleDateString('fa-IR')}
+}
+function saveStore(){try{localStorage.setItem('rava_properties',JSON.stringify(items))}catch(e){console.error(e);alert('حافظه گوشی پر است یا اجازه ذخیره‌سازی داده نشده است.')}}
+function login(){
+ if(!$('username').value.trim()){alert('نام کاربری را وارد کنید.');return}
+ if(normalizeNumber($('password').value)!=='13551355'){alert('رمز عبور اشتباه است.');return}
+ currentRole=$('role').value;$('login').classList.add('hidden');$('app').classList.remove('hidden');$('mainNav').classList.remove('hidden');$('workspaceWelcome').classList.remove('hidden');updateSearchAmountFields();render()
+}
 function showWorkspace(mode){
-  const registering=mode==='register';
-  $('workspaceWelcome').classList.add('hidden');
-  $('searchSection').classList.toggle('hidden',registering);
-  $('formPanel').classList.toggle('hidden',!registering);
-  $('navRegister').classList.toggle('active',registering);
-  $('navSearch').classList.toggle('active',!registering);
-  if(registering){
-    if(!$('editId').value){$('propertyForm').reset();$('deal').value='فروش';$('agent').value=$('username').value;$('formTitle').textContent='ثبت فایل جدید';['price','pricePerMeter','deposit','rent'].forEach(updateAmountWords);updateFormAmountFields();}
-    $('formPanel').scrollIntoView({behavior:'smooth',block:'start'});
-  }else{
-    updateSearchAmountFields();render();$('searchSection').scrollIntoView({behavior:'smooth',block:'start'});
-  }
+ const registering=mode==='register';$('workspaceWelcome').classList.add('hidden');$('searchSection').classList.toggle('hidden',registering);$('formPanel').classList.toggle('hidden',!registering);
+ $('navRegister').classList.toggle('active',registering);$('navSearch').classList.toggle('active',!registering);
+ if(registering){if(!$('editId').value){$('propertyForm').reset();$('deal').value='فروش';$('agent').value=$('username').value;$('formTitle').textContent='ثبت فایل جدید';updateAmountWordsAll();updateFormAmountFields()}$('formPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+ else{updateSearchAmountFields();render();$('searchSection').scrollIntoView({behavior:'smooth',block:'start'})}
 }
-function chooseDeal(v){
-  $('filterDeal').value=v;
-  ['search','minSize','maxSize','minPrice','maxPrice','minDeposit','maxDeposit','minRent','maxRent'].forEach(id=>$(id).value='');
-  $('filterType').value='';
-  ['statSale','statRent','statFull'].forEach(id=>$(id).classList.remove('active'));
-  const selected=v==='فروش'?'statSale':v==='رهن و اجاره'?'statRent':'statFull';
-  $(selected).classList.add('active');
-  updateSearchAmountFields();
-  updateDealSelection();
-  render();
-  $('results').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function updateDealSelection(){
-  const mode=$('filterDeal').value;
-  ['statSale','statRent','statFull'].forEach(id=>$(id).classList.remove('active'));
-  if(mode==='فروش') $('statSale').classList.add('active');
-  else if(mode==='رهن و اجاره') $('statRent').classList.add('active');
-  else if(mode==='رهن کامل') $('statFull').classList.add('active');
-}
-function updateSearchAmountFields(){
-  const mode=$('filterDeal').value;
-  const sale=mode==='فروش', rental=mode==='رهن و اجاره'||mode==='رهن کامل';
-  ['minPriceFilter','maxPriceFilter'].forEach(id=>$(id).classList.toggle('hidden',rental));
-  ['minDepositFilter','maxDepositFilter','minRentFilter','maxRentFilter'].forEach(id=>$(id).classList.toggle('hidden',sale));
-}
-function updateFormAmountFields(){
-  const sale=$('deal').value==='فروش';
-  $('priceFormField').classList.toggle('hidden',!sale);
-  $('unitPriceFormField').classList.toggle('hidden',!sale);
-  $('depositFormField').classList.toggle('hidden',sale);
-  $('rentFormField').classList.toggle('hidden',sale);
-}
-function numericValue(id){
-  const raw=String($(id).value||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ ,٬]/g,'');
-  const n=Number(raw); return Number.isFinite(n)&&n>0?n:0;
-}
-function totalPriceChanged(){
-  updateAmountWords('price');
-  const size=numericValue('size'), total=numericValue('price');
-  if(size&&total){$('pricePerMeter').value=String(Math.round(total/size));updateAmountWords('pricePerMeter');}
-}
-function unitPriceChanged(){
-  updateAmountWords('pricePerMeter');
-  const size=numericValue('size'), unit=numericValue('pricePerMeter');
-  if(size&&unit){$('price').value=String(Math.round(size*unit));updateAmountWords('price');}
-}
-function sizeChanged(){
-  const size=numericValue('size');
-  if(!size)return;
-  if(numericValue('pricePerMeter')) unitPriceChanged();
-  else if(numericValue('price')) totalPriceChanged();
-}
-
-function digits(n){return (n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-function fa(n){return (n||0).toString().replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-const ones=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه'];
-const teens=['ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'];
-const tens=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'];
-const hundreds=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'];
-const scales=['','هزار','میلیون','میلیارد','تریلیون','کوادریلیون'];
-function threeDigitsWords(n){let parts=[],h=Math.floor(n/100),r=n%100;if(h)parts.push(hundreds[h]);if(r>=10&&r<20)parts.push(teens[r-10]);else{let t=Math.floor(r/10),o=r%10;if(t)parts.push(tens[t]);if(o)parts.push(ones[o]);}return parts.join(' و ')}
-function numberToPersianWords(value){let raw=String(value??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ ,٬]/g,'').replace(/[٫.].*$/,'');if(!/^\d+$/.test(raw))return '';let n=BigInt(raw);if(n===0n)return 'صفر';let chunks=[],i=0;while(n>0n&&i<scales.length){let part=Number(n%1000n);if(part)chunks.push({part,scale:scales[i]});n/=1000n;i++;}if(n>0n)return 'مبلغ بسیار بزرگ';return chunks.reverse().map(x=>threeDigitsWords(x.part)+(x.scale?' '+x.scale:'')).join(' و ')}
-function amountWords(value){let w=numberToPersianWords(value);return w?w+' تومان':''}
+function closeForm(){$('formPanel').classList.add('hidden');$('navRegister').classList.remove('active');$('workspaceWelcome').classList.remove('hidden');$('editId').value=''}
+function updateFormAmountFields(){const sale=$('deal').value==='فروش';$('priceFormField').classList.toggle('hidden',!sale);$('unitPriceFormField').classList.toggle('hidden',!sale);$('depositFormField').classList.toggle('hidden',sale);$('rentFormField').classList.toggle('hidden',sale)}
+function updateSearchAmountFields(){const mode=$('filterDeal').value,sale=mode==='فروش',rental=mode==='رهن و اجاره'||mode==='رهن کامل';['minPriceFilter','maxPriceFilter'].forEach(id=>$(id).classList.toggle('hidden',rental));['minDepositFilter','maxDepositFilter','minRentFilter','maxRentFilter'].forEach(id=>$(id).classList.toggle('hidden',sale))}
+function chooseDeal(v){$('filterDeal').value=$('filterDeal').value===v?'':v;updateSearchAmountFields();render()}
+function totalPriceChanged(){updateAmountWords('price');const s=numericValue('size'),p=numericValue('price');if(s&&p){$('pricePerMeter').value=String(Math.round(p/s));updateAmountWords('pricePerMeter')}}
+function unitPriceChanged(){updateAmountWords('pricePerMeter');const s=numericValue('size'),p=numericValue('pricePerMeter');if(s&&p){$('price').value=String(Math.round(s*p));updateAmountWords('price')}}
+function sizeChanged(){if(numericValue('pricePerMeter'))unitPriceChanged();else if(numericValue('price'))totalPriceChanged()}
+const ones=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه'],teens=['ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'],tens=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'],hundreds=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'],scales=['','هزار','میلیون','میلیارد','تریلیون','کوادریلیون'];
+function threeDigitsWords(n){let a=[],h=Math.floor(n/100),r=n%100;if(h)a.push(hundreds[h]);if(r>=10&&r<20)a.push(teens[r-10]);else{let t=Math.floor(r/10),o=r%10;if(t)a.push(tens[t]);if(o)a.push(ones[o])}return a.join(' و ')}
+function numberToPersianWords(v){let raw=normalizeNumber(v).replace(/[٫.].*$/,'');if(!/^\d+$/.test(raw))return '';let n=BigInt(raw);if(n===0n)return 'صفر';let chunks=[],i=0;while(n>0n&&i<scales.length){let p=Number(n%1000n);if(p)chunks.push(threeDigitsWords(p)+(scales[i]?' '+scales[i]:''));n/=1000n;i++}return n>0n?'مبلغ بسیار بزرگ':chunks.reverse().join(' و ')}
+function amountWords(v){let w=numberToPersianWords(v);return w?w+' تومان':''}
 function updateAmountWords(id){const el=$(id+'Words');if(el)el.textContent=amountWords($(id).value)}
-function amountLine(label,value){return value?`<div class="price-line"><div class="price">${label}: ${digits(value)} تومان</div><small class="amount-words">${esc(amountWords(value))}</small></div>`:''}
-function saveStore(){localStorage.setItem('rava_properties',JSON.stringify(items))}
-function newForm(){showWorkspace('register');$('propertyForm').reset();['price','pricePerMeter','deposit','rent'].forEach(updateAmountWords);updateFormAmountFields();$('editId').value='';$('agent').value=$('username').value;$('formTitle').textContent='ثبت فایل جدید';$('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'})}
-function closeForm(){$('formPanel').classList.add('hidden');$('navRegister').classList.remove('active');$('workspaceWelcome').classList.remove('hidden')}
-async function save(e){
-  e.preventDefault();
-  let id=$('editId').value;
-  let obj={id:id||String(Date.now()),code:id?(items.find(x=>x.id===id)||{}).code:'R-'+Date.now().toString().slice(-6),createdBy:id?(items.find(x=>x.id===id)||{}).createdBy:$('username').value};
-  fields.forEach(k=>obj[k]=$(k).value.trim());
-  if(obj.deal==='فروش'){obj.deposit='';obj.rent='';if(!obj.pricePerMeter&&Number(obj.size)>0&&Number(obj.price)>0)obj.pricePerMeter=String(Math.round(Number(obj.price)/Number(obj.size)));if(!obj.price&&Number(obj.size)>0&&Number(obj.pricePerMeter)>0)obj.price=String(Math.round(Number(obj.size)*Number(obj.pricePerMeter)));}
-  else{obj.price='';obj.pricePerMeter=''}
-  if(id){items=items.map(x=>x.id===id?obj:x)}else items.unshift(obj);
-  saveStore();
-  render();
-  if(window.cloudSaveProperty){
-    try{await window.cloudSaveProperty(obj);setSyncStatus('☁️ همگام‌سازی شد')}
-    catch(err){console.error(err);setSyncStatus('⚠️ ذخیره محلی (خطای ابری)');alert('در فضای ابری خطا رخ داد، اما فایل در همین گوشی ذخیره شد.')}
-  }
-  closeForm();
-}
-function edit(id){let x=items.find(a=>a.id===id);if(!x)return;showWorkspace('register');$('editId').value=id;fields.forEach(k=>$(k).value=x[k]||'');['price','pricePerMeter','deposit','rent'].forEach(updateAmountWords);if(x.deal==='فروش'&&!x.pricePerMeter&&Number(x.size)>0&&Number(x.price)>0)$('pricePerMeter').value=String(Math.round(Number(x.price)/Number(x.size)));updateFormAmountFields();$('formTitle').textContent='ویرایش فایل '+x.code;$('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'})}
-async function removeItem(id){
-  if(currentRole!=='manager'){alert('فقط مدیر اجازه حذف فایل دارد.');return}
-  if(!confirm('این فایل حذف شود؟'))return;
-  items=items.filter(x=>x.id!==id);
-  saveStore();
-  render();
-  if(window.cloudDeleteProperty){
-    try{await window.cloudDeleteProperty(id);setSyncStatus('☁️ همگام‌سازی شد')}
-    catch(err){console.error(err);setSyncStatus('⚠️ خطا در حذف ابری')}
-  }
-}
-function rangeOK(value,minId,maxId){let v=Number(String(value??'').replace(/,/g,'')),lo=$(minId).value,hi=$(maxId).value;return (lo===''||(Number.isFinite(v)&&v>=Number(lo)))&&(hi===''||(Number.isFinite(v)&&v<=Number(hi)))}
-function render(){updateDealSelection();let q=$('search').value.toLowerCase(),d=$('filterDeal').value,t=$('filterType').value;let isSale=x=>x.deal==='فروش'||x.deal==='خرید';
-let isRentLease=x=>x.deal==='رهن و اجاره'||x.deal==='اجاره';
-let isFullDeposit=x=>x.deal==='رهن کامل';
-let dealMatch=x=>!d||(d==='فروش'?isSale(x):d==='رهن و اجاره'?isRentLease(x):isFullDeposit(x));let a=items.filter(x=>rangeOK(x.size,'minSize','maxSize')&&rangeOK(x.price,'minPrice','maxPrice')&&rangeOK(x.deposit,'minDeposit','maxDeposit')&&rangeOK(x.rent,'minRent','maxRent')&&dealMatch(x)&&(!t||x.type===t)&&fields.concat('code').some(k=>(x[k]||'').toString().toLowerCase().includes(q)));$('total').textContent=fa(items.length);$('sales').textContent=fa(items.filter(isSale).length);$('rentals').textContent=fa(items.filter(isRentLease).length);$('fullDeposits').textContent=fa(items.filter(isFullDeposit).length);$('results').innerHTML=a.map(x=>`<article class="property"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(x.type)} در ${esc(x.area)}</h3><span class="pill">${esc(x.code)}</span></div><div class="meta"><span>${esc(x.deal)}</span><span>${x.size?fa(x.size)+' متر':''}</span><span>${x.rooms?fa(x.rooms)+' خواب':''}</span><span>${esc(x.floor||'')}</span><span>${x.units?fa(x.units)+' واحد در ساختمان':''}</span></div><div class="meta"><span>آسانسور: ${esc(x.elevator||'—')}</span><span>پارکینگ: ${esc(x.parking||'—')}</span><span>بالکن: ${esc(x.balcony||'—')}</span></div>${x.deal==='فروش'?amountLine('قیمت کل',x.price)+`<div class="meta"><span class="pill">▦ قیمت هر متر مربع: ${digits(x.pricePerMeter||((Number(x.size)>0&&Number(x.price)>0)?Math.round(Number(x.price)/Number(x.size)):0))} تومان</span></div>`:amountLine('رهن',x.deposit)+amountLine('اجاره ماهانه',x.rent)}<p>مالک: ${esc(x.owner||'—')} | تماس: ${x.phone?`<a class="phone-link" href="tel:${telNumber(x.phone)}" aria-label="تماس با مالک">${esc(x.phone)} ☎</a>`:'—'}<br>مشاور: ${esc(x.agent||'—')}<br>آدرس: ${esc(x.address||'—')}</p><p>${esc(x.notes||'')}</p>${x.photos?`<p><a href="${esc(x.photos)}" target="_blank" rel="noopener">مشاهده عکس‌ها</a></p>`:''}<div class="actions"><button class="light" onclick="edit('${x.id}')">ویرایش</button>${currentRole==='manager'?`<button class="danger" onclick="removeItem('${x.id}')">حذف</button>`:''}</div></article>`).join('');$('empty').classList.toggle('hidden',a.length>0)}
+function updateAmountWordsAll(){['price','pricePerMeter','deposit','rent'].forEach(updateAmountWords)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function telNumber(value){return String(value??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^+0-9]/g,'')}
-function exportCSV(){let rows=[['کد','معامله','نوع ملک','محله','متراژ','خواب','طبقه','تعداد واحد ساختمان','آسانسور','پارکینگ','بالکن','قیمت کل','قیمت هر متر مربع','رهن','اجاره','مالک','تلفن','مشاور','آدرس','توضیحات'],...items.map(x=>[x.code,x.deal,x.type,x.area,x.size,x.rooms,x.floor,x.units,x.elevator,x.parking,x.balcony,x.price,x.pricePerMeter,x.deposit,x.rent,x.owner,x.phone,x.agent,x.address,x.notes])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rava-files.csv';a.click();URL.revokeObjectURL(a.href)}
-function backup(){let b=new Blob([JSON.stringify(items,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rava-backup.json';a.click();URL.revokeObjectURL(a.href)}
-async function restore(e){
-  let f=e.target.files[0];if(!f)return;
-  let r=new FileReader();
-  r.onload=async()=>{
-    try{
-      let v=JSON.parse(r.result);if(!Array.isArray(v))throw 0;
-      items=v;saveStore();render();
-      if(window.cloudReplaceAll){await window.cloudReplaceAll(items);setSyncStatus('☁️ همگام‌سازی شد')}
-      alert('بازیابی انجام شد.');
-    }catch{alert('فایل پشتیبان معتبر نیست.')}
-  };
-  r.readAsText(f);e.target.value='';
+function telNumber(v){return normalizeNumber(v).replace(/[^+0-9]/g,'')}
+function amountLine(label,value){return value?`<div class="price">${label}: ${digits(value)} تومان</div><small class="amount-words">${esc(amountWords(value))}</small>`:''}
+function rangeOK(value,minId,maxId){const v=parseNum(value),lo=$(minId).value,hi=$(maxId).value;return(lo===''||(v>=Number(lo)))&&(hi===''||(v<=Number(hi)))}
+async function save(e){
+ e.preventDefault();const form=$('propertyForm');if(!form.reportValidity())return;
+ const btn=$('saveButton');if(btn.disabled)return;btn.disabled=true;btn.textContent='در حال ذخیره...';
+ try{
+  const id=$('editId').value,old=id?items.find(x=>String(x.id)===String(id)):null;
+  const obj={id:id||String(Date.now()),code:old?.code||'R-'+Date.now().toString().slice(-6),createdBy:old?.createdBy||$('username').value,createdAt:old?.createdAt||nowISO(),updatedAt:nowISO()};
+  fields.forEach(k=>obj[k]=$(k).value.trim());
+  if(obj.deal==='فروش'){obj.deposit='';obj.rent='';if(!obj.pricePerMeter&&parseNum(obj.size)>0&&parseNum(obj.price)>0)obj.pricePerMeter=String(Math.round(parseNum(obj.price)/parseNum(obj.size)));if(!obj.price&&parseNum(obj.size)>0&&parseNum(obj.pricePerMeter)>0)obj.price=String(Math.round(parseNum(obj.size)*parseNum(obj.pricePerMeter)))}else{obj.price='';obj.pricePerMeter=''}
+  if(old)items=items.map(x=>String(x.id)===String(id)?obj:x);else items.unshift(obj);
+  pendingLocal.set(String(obj.id),obj);saveStore();render();
+  if(typeof window.cloudSaveProperty==='function'){
+   try{await window.cloudSaveProperty(obj);setSyncStatus('☁️ ذخیره ابری موفق');alert(old?'تغییرات فایل ذخیره شد.':'فایل با موفقیت ذخیره شد.')}
+   catch(err){console.error('Cloud save:',err);setSyncStatus('⚠️ ذخیره محلی؛ خطای ابری');alert('فایل روی گوشی ذخیره شد، اما فضای ابری خطا داد: '+(err.code||err.message||'خطای نامشخص'))}
+  }else{setSyncStatus('⚠️ فقط ذخیره محلی');alert('فایل روی گوشی ذخیره شد؛ اتصال ابری هنوز برقرار نیست.')}
+  $('propertyForm').reset();$('editId').value='';$('formTitle').textContent='ثبت فایل جدید';closeForm();render();
+ }catch(err){console.error(err);alert('خطا هنگام ذخیره: '+(err.message||err))}
+ finally{btn.disabled=false;btn.textContent='ذخیره فایل'}
 }
+function edit(id){const x=items.find(a=>String(a.id)===String(id));if(!x)return;showWorkspace('register');$('editId').value=id;fields.forEach(k=>$(k).value=x[k]??'');updateAmountWordsAll();updateFormAmountFields();$('formTitle').textContent='ویرایش فایل '+(x.code||'');$('formPanel').classList.remove('hidden');$('formPanel').scrollIntoView({behavior:'smooth'})}
+async function removeItem(id){
+ if(currentRole!=='manager'){alert('فقط مدیر اجازه حذف فایل دارد.');return}if(!confirm('این فایل حذف شود؟'))return;
+ const key=String(id);items=items.filter(x=>String(x.id)!==key);pendingLocal.delete(key);saveStore();render();
+ if(window.cloudDeleteProperty){try{await window.cloudDeleteProperty(key);setSyncStatus('☁️ حذف ابری انجام شد')}catch(err){console.error(err);setSyncStatus('⚠️ خطا در حذف ابری');alert('حذف محلی انجام شد، اما حذف ابری ناموفق بود: '+(err.code||err.message||''))}}
+}
+function updateDealSelection(){const d=$('filterDeal').value;['statSale','statRent','statFull'].forEach(id=>$(id).classList.remove('active'));if(d==='فروش')$('statSale').classList.add('active');if(d==='رهن و اجاره')$('statRent').classList.add('active');if(d==='رهن کامل')$('statFull').classList.add('active')}
+function render(){
+ if(!$('results'))return;updateDealSelection();const q=$('search').value.trim().toLowerCase(),d=$('filterDeal').value,t=$('filterType').value,room=$('filterRooms').value;
+ const isSale=x=>x.deal==='فروش'||x.deal==='خرید',isRent=x=>x.deal==='رهن و اجاره'||x.deal==='اجاره',isFull=x=>x.deal==='رهن کامل';
+ const dealMatch=x=>!d||(d==='فروش'?isSale(x):d==='رهن و اجاره'?isRent(x):isFull(x));
+ const shown=items.filter(x=>rangeOK(x.size,'minSize','maxSize')&&rangeOK(x.price,'minPrice','maxPrice')&&rangeOK(x.deposit,'minDeposit','maxDeposit')&&rangeOK(x.rent,'minRent','maxRent')&&dealMatch(x)&&(!t||x.type===t)&&(room===''||parseNum(x.rooms)===Number(room))&&fields.concat('code').some(k=>String(x[k]??'').toLowerCase().includes(q)));
+ $('sales').textContent=fa(items.filter(isSale).length);$('rentals').textContent=fa(items.filter(isRent).length);$('fullDeposits').textContent=fa(items.filter(isFull).length);
+ $('results').innerHTML=shown.map(x=>`<article class="property">
+ <div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(x.type)} در ${esc(x.area)}</h3><span class="pill">${esc(x.code)}</span></div>
+ <div class="meta"><span>${esc(x.deal)}</span><span>${x.size?fa(x.size)+' متر':''}</span><span>${x.rooms!==''&&x.rooms!=null?fa(x.rooms)+' خواب':''}</span><span>${esc(x.floor||'')}</span><span>${x.units?fa(x.units)+' واحد':''}</span></div>
+ <div class="meta"><span>آسانسور: ${esc(x.elevator||'—')}</span><span>پارکینگ: ${esc(x.parking||'—')}</span><span>بالکن: ${esc(x.balcony||'—')}</span></div>
+ ${x.deal==='فروش'?amountLine('قیمت کل',x.price)+`<div class="meta"><span class="pill">قیمت هر متر: ${digits(x.pricePerMeter||((parseNum(x.size)&&parseNum(x.price))?Math.round(parseNum(x.price)/parseNum(x.size)):0))} تومان</span></div>`:amountLine('رهن',x.deposit)+amountLine('اجاره ماهانه',x.rent)}
+ <p>مالک: ${esc(x.owner||'—')} | تماس: ${x.phone?`<a class="phone-link" href="tel:${telNumber(x.phone)}">${esc(x.phone)} ☎</a>`:'—'}<br>مشاور: ${esc(x.agent||'—')}<br>آدرس: ${esc(x.address||'—')}</p><p>${esc(x.notes||'')}</p>
+ <div class="meta"><span>تاریخ ثبت: ${esc(persianDate(x.createdAt||x.createdOn||x.dateCreated))}</span><span>آخرین ویرایش: ${esc(persianDate(x.updatedAt||x.createdAt||x.createdOn||x.dateCreated))}</span></div>
+ ${x.photos?`<p><a href="${esc(x.photos)}" target="_blank" rel="noopener">مشاهده عکس‌ها</a></p>`:''}
+ <div class="actions"><button class="light" onclick="edit('${esc(x.id)}')">ویرایش</button>${currentRole==='manager'?`<button class="danger" onclick="removeItem('${esc(x.id)}')">حذف</button>`:''}</div></article>`).join('');
+ $('empty').classList.toggle('hidden',shown.length>0)
+}
+function exportCSV(){const headers=['کد','معامله','نوع ملک','محله','متراژ','خواب','طبقه','واحد ساختمان','آسانسور','پارکینگ','بالکن','قیمت','قیمت هر متر','رهن','اجاره','مالک','تلفن','مشاور','آدرس','توضیحات','تاریخ ثبت','آخرین ویرایش'];const rows=[headers,...items.map(x=>[x.code,x.deal,x.type,x.area,x.size,x.rooms,x.floor,x.units,x.elevator,x.parking,x.balcony,x.price,x.pricePerMeter,x.deposit,x.rent,x.owner,x.phone,x.agent,x.address,x.notes,persianDate(x.createdAt),persianDate(x.updatedAt)])];downloadFile('\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'rava-files.csv','text/csv;charset=utf-8')}
+function downloadFile(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function backup(){downloadFile(JSON.stringify(items,null,2),'rava-backup.json','application/json')}
+async function restore(e){const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed))throw new Error('ساختار فایل معتبر نیست');if(!confirm('اطلاعات فعلی با محتوای فایل پشتیبان جایگزین شود؟'))return;items=parsed.map((x,i)=>({...x,id:String(x.id||Date.now()+i),createdAt:x.createdAt||nowISO(),updatedAt:x.updatedAt||x.createdAt||nowISO()}));pendingLocal=new Map(items.map(x=>[String(x.id),x]));saveStore();render();if(window.cloudReplaceAll){await window.cloudReplaceAll(items);pendingLocal.clear();setSyncStatus('☁️ بازیابی و همگام‌سازی شد')}alert('بازیابی انجام شد.')}catch(err){console.error(err);alert('بازیابی ناموفق بود: '+(err.message||'فایل پشتیبان معتبر نیست.'))}finally{e.target.value=''}}
 </script>
-
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDxG-Fw7_utTS61Ingq6EMAQ_NNiXJkeag",
-  authDomain: "rava-real-estate.firebaseapp.com",
-  projectId: "rava-real-estate",
-  storageBucket: "rava-real-estate.firebasestorage.app",
-  messagingSenderId: "310372613814",
-  appId: "1:310372613814:web:98c36463f6c9e70bfcb017",
-  measurementId: "G-HER8GBHTZJ"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const colRef = collection(db, "properties");
-
-window.cloudSaveProperty = async (obj) => {
-  await setDoc(doc(colRef, String(obj.id)), obj, { merge: true });
-};
-
-window.cloudDeleteProperty = async (id) => {
-  await deleteDoc(doc(colRef, String(id)));
-};
-
-window.cloudReplaceAll = async (list) => {
-  const snap = await getDocs(colRef);
-  const batch = writeBatch(db);
-  snap.docs.forEach(d => batch.delete(d.ref));
-  list.forEach(item => {
-    const id = String(item.id || Date.now());
-    batch.set(doc(colRef, id), { ...item, id });
-  });
-  await batch.commit();
-};
-
-onSnapshot(colRef, (snap) => {
-  const cloudItems = snap.docs
-    .map(d => ({ id: d.id, ...d.data() }))
-    .filter(x => x.area || x.type || x.code);
-  cloudItems.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
-  items = cloudItems;
-  saveStore();
-  render();
-  setSyncStatus("☁️ متصل به ابری");
-}, (err) => {
-  console.error(err);
-  setSyncStatus("⚠️ حالت آفلاین");
-});
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,writeBatch,getDocs} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDxG-Fw7_utTS61Ingq6EMAQ_NNiXJkeag",authDomain:"rava-real-estate.firebaseapp.com",projectId:"rava-real-estate",storageBucket:"rava-real-estate.firebasestorage.app",messagingSenderId:"310372613814",appId:"1:310372613814:web:98c36463f6c9e70bfcb017",measurementId:"G-HER8GBHTZJ"};
+try{
+ const app=initializeApp(firebaseConfig),db=getFirestore(app),colRef=collection(db,'properties');
+ const local=(()=>{try{const a=JSON.parse(localStorage.getItem('rava_properties')||'[]');return Array.isArray(a)?a:[]}catch{return []}})();
+ // Keep local-only records pending until Firestore confirms a successful upload.
+ for(const x of local)if(x?.id)pendingLocal.set(String(x.id),x);
+ window.cloudSaveProperty=async obj=>{const key=String(obj.id);pendingLocal.set(key,obj);await setDoc(doc(colRef,key),obj,{merge:true});pendingLocal.delete(key)};
+ window.cloudDeleteProperty=async id=>{pendingLocal.delete(String(id));await deleteDoc(doc(colRef,String(id)))};
+ window.cloudReplaceAll=async list=>{
+  const snap=await getDocs(colRef),docs=snap.docs;
+  for(let i=0;i<docs.length;i+=450){const batch=writeBatch(db);docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));await batch.commit()}
+  for(let i=0;i<list.length;i+=450){const batch=writeBatch(db);list.slice(i,i+450).forEach(x=>{const id=String(x.id);batch.set(doc(colRef,id),x)});await batch.commit()}
+ };
+ let firstSnapshot=true;
+ onSnapshot(colRef,snap=>{
+  const cloudItems=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.area||x.type||x.code);
+  const cloudIds=new Set(cloudItems.map(x=>String(x.id)));
+  for(const id of cloudIds)pendingLocal.delete(id);
+  const localPending=[...pendingLocal.values()].filter(x=>!cloudIds.has(String(x.id)));
+  items=[...cloudItems,...localPending];
+  items.sort((a,b)=>Number(b.id||0)-Number(a.id||0));
+  saveStore();render();setSyncStatus('☁️ متصل به فضای ابری');
+  if(firstSnapshot){
+   firstSnapshot=false;
+   // Upload records found only on this device; a failed upload stays local and is not discarded.
+   for(const x of [...pendingLocal.values()]){
+    window.cloudSaveProperty(x).catch(err=>{console.error('Initial cloud upload:',err);setSyncStatus('⚠️ برخی فایل‌ها فقط روی گوشی هستند')});
+   }
+  }
+ },err=>{console.error('Firestore listener:',err);setSyncStatus(err.code==='permission-denied'?'⚠️ مجوز دسترسی Firebase کافی نیست':'⚠️ حالت آفلاین / خطای اتصال')});
+}catch(err){console.error('Firebase initialization:',err);setSyncStatus('⚠️ راه‌اندازی فضای ابری ناموفق بود')}
 </script>
-</body></html>
+</body>
+</html>
